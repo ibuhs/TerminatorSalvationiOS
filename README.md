@@ -15,7 +15,7 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 | Area | Observed behavior |
 | --- | --- |
 | macOS | Title, menus, a new game with its opening film, saving, and Continue after a relaunch. All 18 levels were opened at 51 checkpoints and played for over a minute each by a scripted gamepad. The renderer paused and resumed |
-| iPhone Duo | The signed app installs with its disc image |
+| iPhone Duo | The first 5 minutes of the first launch: the shader build, the menus and play at 55.9 FPS on average (at most 60). No crash in that time |
 | Disc | The executable's hash verified |
 
 ### Known issues
@@ -150,9 +150,15 @@ In Settings, **Background shader compilation** takes effect after fully closing 
 
 ## Performance
 
+The game runs at up to 60 frames per second.
+
+On the iPhone Duo, the first 5 minutes of the first launch were measured at thermal state 2. Over all 53 windows of 300 frames, menus and loading included, the game averaged 55.2 FPS. The last 38 windows, about three and a half minutes, averaged 55.9 FPS: 31 of them at 55 FPS or more, the lowest at 33.2 FPS, and the longest frame 156 ms. In those windows 28 of 11,400 frames took over 50 ms. The GPU was 47–93% busy, mostly above 80%. Metal used at most 1.4 GB with about 1.9 GB left of the app's limit.
+
+That first launch built the 1,501 recorded pipelines in 12.5 seconds. Those five minutes needed no new shaders.
+
 On an Apple Silicon Mac, muted, the menus ran at 55–59.6 frames per second while nothing else was busy.
 
-In play the game runs at up to 60 frames per second. Five minutes in two checkpoints of level 2, with other programs also keeping the Mac busy (load average about 31), gave 60 windows of 300 frames: 56.1 frames per second on average, 59.6 in the median window and 27.6 in the slowest, which falls in the loading of a checkpoint. The GPU was at most 32% busy. In the opening levels and others, measured while the load average was 44–73, the game fell to 18–41 frames per second on average, so the processor is what limits it. Metal used at most 2.8 GB in a session of five levels.
+Five minutes in two checkpoints of level 2, with other programs also keeping the Mac busy (load average about 31), gave 60 windows of 300 frames: 56.1 frames per second on average, 59.6 in the median window and 27.6 in the slowest, which falls in the loading of a checkpoint. The GPU was at most 32% busy. In the opening levels and others, measured while the load average was 44–73, the game fell to 18–41 frames per second on average, so the processor is what limits it. Metal used at most 2.8 GB in a session of five levels.
 
 Building the recorded pipelines took 10–12 seconds on that Mac.
 
@@ -184,7 +190,7 @@ The engine calls its Lua functions outside any protected call. An error there re
 
 ### Shader compilation
 
-The app merges bundled recordings into its cache and displays **Preparing shaders** while Metal builds stored pipelines. A previously unseen shader can pause the game on first use. The store recorded so far holds 454 shaders and 1,501 pipelines, all from the Mac. A second round of 2.5 minutes at each of nine checkpoints found four new pipelines. On macOS it is under `~/Library/Caches/rexgpu-xenos-metal/shaders/shareable/`. Use [the merge tool](tools/merge_shader_store.py) with only this title's recordings. Keep the files private because they contain game code.
+The app merges bundled recordings into its cache and displays **Preparing shaders** while Metal builds stored pipelines. A previously unseen shader can pause the game on first use. The store recorded so far holds 454 shaders and 1,501 pipelines, all from the Mac; the first five minutes on the phone added none. A second round of 2.5 minutes at each of nine checkpoints found four new pipelines. On macOS it is under `~/Library/Caches/rexgpu-xenos-metal/shaders/shareable/`. Use [the merge tool](tools/merge_shader_store.py) with only this title's recordings. Keep the files private because they contain game code.
 
 ### Opening levels for testing
 
