@@ -1,0 +1,13 @@
+{
+  "title": "Terminator Salvation",
+  "title_id": "455607D5",
+  "version": "0.0.0.1",
+  "discs": {
+    "1": {
+      "media_id": "2B7F4651",
+      "executables": {
+        "default.xex": "a5f005f86399243f7e9f1b617df15ebcb57132c9d68e2e424939d5295492b47e"
+      }
+    }
+  }
+}

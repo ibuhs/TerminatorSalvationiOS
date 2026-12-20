@@ -1,0 +1,23 @@
+template_dir = "templates"
+
+[project]
+name = "terminator"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp (the engine's Lua 5.1 uses them for every error), found by their register
+# save and restore (std r13,152(r3) / ld r13,152(r7)) before the first run.
+setjmp_address = 0x82A18CF0
+longjmp_address = 0x82A19600
+
+[vector_math]
+vexptefp = "exact"
+
+# The main thread's wait for the render thread (game_fixes.cpp, TerminatorRenderWaitPause): the top of
+# the loop that is reached only after a failed test.
+[[entrypoint.midasm_hook]]
+name = "TerminatorRenderWaitPause"
+address = 0x822B330C
